@@ -985,8 +985,8 @@ body.nav-open { overflow: hidden; }
 }
 .foot__links ul {
   display: grid;
-  grid-template-columns: repeat(2, minmax(150px, 1fr));
-  gap: 12px 48px;
+  grid-template-columns: minmax(150px, 1fr);
+  gap: 12px;
 }
 .foot__links li {
   display: flex;
@@ -1005,6 +1005,12 @@ body.nav-open { overflow: hidden; }
   letter-spacing: 0.04em;
   color: rgba(244, 241, 234, 0.4);
 }
+.foot__links span a {
+  font-size: inherit;
+  color: rgba(244, 241, 234, 0.72);
+  border-bottom-color: rgba(255, 255, 255, 0.22);
+}
+.foot__links span a:hover { color: #fff; }
 
 /* 下方：版权条 */
 .foot__bottom {
@@ -1016,6 +1022,21 @@ body.nav-open { overflow: hidden; }
   font-size: 12px;
   color: rgba(244, 241, 234, 0.38);
 }
+
+/* 最底部：建站者署名 */
+.foot__credit {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: rgba(244, 241, 234, 0.42);
+}
+.foot__credit a {
+  color: rgba(244, 241, 234, 0.76);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  padding-bottom: 1px;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.foot__credit a:hover { color: #fff; border-color: var(--accent); }
 
 /* ---------- 移动端拨打条 ---------- */
 
@@ -1244,7 +1265,7 @@ body.lb-open { overflow: hidden; }
   .callbar { display: flex; }
   .foot { padding-bottom: 84px; }
   .foot__top { grid-template-columns: 1fr; gap: 28px; }
-  .foot__links ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+  .foot__links ul { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
